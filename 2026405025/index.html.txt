@@ -1,0 +1,56 @@
+index.html
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 환율 변환기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="converter-card">
+        <h1>환율 변환기</h1>
+        <p class="subtitle">실시간 데이터를 기반으로 계산됩니다.</p>
+        
+        <div class="input-group">
+            <label for="amount">금액 입력</label>
+            <input type="number" id="amount" value="1" min="0">
+        </div>
+
+        <div class="selection-container">
+            <div class="select-box">
+                <label>보내는 국가</label>
+                <select id="from-currency">
+                    <option value="USD">USD - 미국 달러</option>
+                    <option value="KRW" selected>KRW - 대한민국 원</option>
+                    <option value="JPY">JPY - 일본 엔</option>
+                    <option value="EUR">EUR - 유로</option>
+                </select>
+            </div>
+
+            <div class="swap-icon">⇌</div>
+
+            <div class="select-box">
+                <label>받는 국가</label>
+                <select id="to-currency">
+                    <option value="USD" selected>USD - 미국 달러</option>
+                    <option value="KRW">KRW - 대한민국 원</option>
+                    <option value="JPY">JPY - 일본 엔</option>
+                    <option value="EUR">EUR - 유로</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="convert-btn">변환하기</button>
+
+        <div class="result-section">
+            <p id="exchange-rate">환율 불러오는 중...</p>
+            <h2 id="converted-amount">0.00 USD</h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

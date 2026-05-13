@@ -1,0 +1,54 @@
+script.js
+
+// 무료 API 키를 사용하거나, 본인의 API 키를 발급받아 교체하세요.
+// https://www.exchangerate-api.com/ 에서 무료 가입 후 키를 받을 수 있습니다.
+const API_KEY = 'YOUR_API_KEY_HERE'; 
+const BASE_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/`;
+
+const amountInput = document.getElementById('amount');
+const fromSelect = document.getElementById('from-currency');
+const toSelect = document.getElementById('to-currency');
+const convertBtn = document.getElementById('convert-btn');
+const rateText = document.getElementById('exchange-rate');
+const resultText = document.getElementById('converted-amount');
+
+// 환율 정보를 가져오고 계산하는 함수
+async function getExchangeRate() {
+    const amountVal = amountInput.value;
+    const fromVal = fromSelect.value;
+    const toVal = toSelect.value;
+
+    if (amountVal === "" || amountVal <= 0) {
+        alert("올바른 금액을 입력해주세요.");
+        return;
+    }
+
+    rateText.innerText = "데이터 분석 중...";
+
+    try {
+        const response = await fetch(`${BASE_URL}${fromVal}`);
+        const data = await response.json();
+
+        if (data.result === "success") {
+            const rate = data.conversion_rates[toVal];
+            const totalResult = (amountVal * rate).toFixed(2);
+
+            rateText.innerText = `1 ${fromVal} = ${rate.toFixed(4)} ${toVal}`;
+            resultText.innerText = `${totalResult} ${toVal}`;
+        } else {
+            rateText.innerText = "에러: API 키를 확인하세요.";
+        }
+    } catch (error) {
+        rateText.innerText = "서버 연결에 실패했습니다.";
+        console.error(error);
+    }
+}
+
+// 버튼 클릭 이벤트
+convertBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    getExchangeRate();
+});
+
+// 페이지가 처음 로드될 때 실행
+window.addEventListener('load', getExchangeRate);
